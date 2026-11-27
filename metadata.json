@@ -1,0 +1,10 @@
+{
+  "name": "Remix Chronolog - タイムスタンプ業務記録と分野別内訳",
+  "description": "簡素な作業選択によるワンタップタイムスタンプ打刻と、分野別の工数・時間内訳を可視化する業務ログアプリ",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

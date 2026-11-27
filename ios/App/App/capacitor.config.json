@@ -1,0 +1,17 @@
+{
+	"appId": "jp.ahg.chronolog",
+	"appName": "A.hg.log",
+	"webDir": "dist",
+	"server": {
+		"androidScheme": "https"
+	},
+	"android": {
+		"useLegacyBridge": true
+	},
+	"ios": {
+		"contentInset": "automatic"
+	},
+	"packageClassList": [
+		"BackgroundGeolocation"
+	]
+}

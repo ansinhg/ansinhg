@@ -1,0 +1,65 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email == 'taizo.ansin.hg@gmail.com' && request.auth.token.email_verified == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Users Collection (作業員・社員番号管理)
+    // Googleアカウント不要で作業員一覧の取得・選択・登録を可能にする
+    match /users/{userId} {
+      allow read: if true;
+      allow create: if request.resource.data.name is string 
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.role in ['admin', 'worker'];
+      allow update: if request.resource.data.name is string 
+        && request.resource.data.role in ['admin', 'worker'];
+      allow delete: if isAdmin();
+    }
+
+    // Admins Index
+    match /admins/{userId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // WorkLogs Collection (打刻ログ)
+    match /workLogs/{logId} {
+      allow read: if true;
+      allow create: if request.resource.data.taskName is string 
+        && request.resource.data.taskName.size() <= 200
+        && request.resource.data.startTime is number
+        && request.resource.data.endTime is number
+        && request.resource.data.userId is string;
+      allow update, delete: if true;
+    }
+
+    // DailyReports Collection (日報報告)
+    match /dailyReports/{reportId} {
+      allow read: if true;
+      allow create: if request.resource.data.reportText is string 
+        && request.resource.data.reportText.size() <= 10000
+        && request.resource.data.userId is string;
+      allow update, delete: if true;
+    }
+
+    // Default deny any other collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

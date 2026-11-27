@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role and worker identification",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin", "worker"] },
+        "workerNumber": { "type": "string", "maxLength": 50 },
+        "createdAt": { "type": "number" },
+        "lastActiveAt": { "type": "number" }
+      },
+      "required": ["id", "name", "role", "createdAt"]
+    },
+    "WorkLog": {
+      "title": "WorkLog",
+      "description": "Individual stamped task log record submitted by workers",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "workerName": { "type": "string", "maxLength": 100 },
+        "categoryId": { "type": "string", "maxLength": 50 },
+        "taskName": { "type": "string", "maxLength": 200 },
+        "startTime": { "type": "number" },
+        "endTime": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "memo": { "type": "string", "maxLength": 500 },
+        "location": { "type": "string", "maxLength": 200 },
+        "workNumber": { "type": "string", "maxLength": 20 },
+        "motionPercentage": { "type": "number" },
+        "createdAt": { "type": "number" },
+        "dateString": { "type": "string", "maxLength": 20 }
+      },
+      "required": ["id", "userId", "workerName", "categoryId", "taskName", "startTime", "endTime", "durationMinutes", "createdAt"]
+    },
+    "DailyReport": {
+      "title": "DailyReport",
+      "description": "Submitted daily summary work report",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "workerName": { "type": "string", "maxLength": 100 },
+        "reportDate": { "type": "string", "maxLength": 20 },
+        "totalWorkMinutes": { "type": "number" },
+        "transitMinutes": { "type": "number" },
+        "breakMinutes": { "type": "number" },
+        "totalMinutes": { "type": "number" },
+        "avgMotionPercentage": { "type": "number" },
+        "reportText": { "type": "string", "maxLength": 5000 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "userId", "workerName", "reportDate", "totalWorkMinutes", "totalMinutes", "reportText", "createdAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Admin identifier document for role-based authorization",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/workLogs/{logId}": {
+      "schema": "WorkLog",
+      "description": "Work task logs submitted by workers"
+    },
+    "/dailyReports/{reportId}": {
+      "schema": "DailyReport",
+      "description": "Daily reports submitted by workers for admin review"
+    },
+    "/admins/{userId}": {
+      "schema": "Admin",
+      "description": "Admin users index"
+    }
+  }
+}
